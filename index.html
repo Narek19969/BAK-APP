@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BAK • Berufsvokabular</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top" role="banner">
+    <img src="logo.jpg" alt="Bildungsakademie Kiel Logo" class="logo" />
+    <div class="titles">
+      <h1>BAK • Berufsvokabular</h1>
+      <p class="subtitle">Suchen, hören &amp; lernen – mobil nutzbar</p>
+    </div>
+  </header>
+
+  <nav id="navTabs" class="tabs">
+      <button class="tab active" data-view="learn">Lernen</button>
+      <button class="tab" data-view="game">BAK Spiel</button>
+    </nav>
+    <main class="container" role="main">
+    <section class="controls">
+      <div class="row">
+        <label for="lang"><strong>Sprache:</strong></label>
+        <select id="lang" aria-label="Zielsprache auswählen">
+          <option value="ru">Russisch (DE → RU)</option>
+          <option value="ar">Arabisch (DE → AR)</option>
+          <option value="hy">Armenisch (DE → HY)</option>
+          <option value="tr">Türkisch (DE → TR)</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label for="search"><strong>Suche:</strong></label>
+        <input id="search" type="search" placeholder="Wort auf Deutsch oder Übersetzung eingeben…" autocomplete="off"/>
+      </div>
+
+      <div class="row chips" role="tablist" aria-label="Berufsfelder filtern">
+        <button class="chip active" data-cat="Alle" role="tab" aria-selected="true">Alle</button>
+        <button class="chip" data-cat="Lager" role="tab">Lager</button>
+        <button class="chip" data-cat="Pflege" role="tab">Pflege</button>
+        <button class="chip" data-cat="Logistik" role="tab">Logistik</button>
+        <button class="chip" data-cat="Kfz" role="tab">Kfz</button>
+        <button class="chip" data-cat="Reinigung" role="tab">Reinigung</button>
+              <button class="chip" data-cat="Büro & Buchhaltung" role="tab">Büro &amp; Buchhaltung</button>
+      </div>
+
+      <details class="row help">
+        <summary>Link &amp; QR-Code</summary>
+        <p>Für einen funktionierenden Link/QR für andere Geräte brauchst du eine echte Internet-Adresse (Hosting). Lokal geöffnete Dateien (<code>file://</code>) lassen sich nicht sinnvoll teilen.</p>
+        <div class="row share-row">
+          <button id="shareBtn" class="btn">Link teilen</button>
+          <button id="qrBtn" class="btn">QR-Code zur aktuellen Adresse</button>
+          <button id="qrCustomBtn" class="btn outline">QR-Code aus eigenem Link</button>
+        </div>
+      </details>
+    </section>
+
+    <section id="results" class="results" aria-live="polite"></section>
+
+    <!-- GAME VIEW -->
+    <section id="gameRoot" class="game hide" aria-live="polite">
+      <div class="game-controls">
+        <label for="gameLang"><strong>Zielsprache:</strong></label>
+        <select id="gameLang">
+          <option value="ru">Russisch</option>
+          <option value="ar">Arabisch</option>
+          <option value="hy">Armenisch</option>
+          <option value="tr">Türkisch</option>
+        </select>
+        <label for="gameCat"><strong>Kategorie:</strong></label>
+        <select id="gameCat">
+          <option value="Alle">Alle</option>
+          <option value="Lager">Lager</option>
+          <option value="Pflege">Pflege</option>
+          <option value="Logistik">Logistik</option>
+          <option value="Kfz">Kfz</option>
+          <option value="Reinigung">Reinigung</option>
+          <option value="Büro & Buchhaltung">Büro &amp; Buchhaltung</option>
+        </select>
+        <label for="gameTime"><strong>Zeit/Runde:</strong></label>
+        <select id="gameTime">
+          <option value="12">12s</option>
+          <option value="20" selected>20s</option>
+          <option value="30">30s</option>
+        </select>
+        <button id="gameStart" class="btn">Start</button>
+      </div>
+
+      <div class="score">
+        <span>Punkte: <strong id="scoreVal">0</strong></span>
+        <span>Runde: <strong id="roundVal">0</strong></span>
+        <span>Stage: <strong id="stageVal">1</strong></span>
+        <span class="stars" aria-label="Sterne">
+          <span class="star" data-i="1">☆</span>
+          <span class="star" data-i="2">☆</span>
+          <span class="star" data-i="3">☆</span>
+          <span class="star" data-i="4">☆</span>
+          <span class="star" data-i="5">☆</span>
+        </span>
+        <span>Fortschritt: <strong id="progVal">0/10</strong></span>
+        <div class="bar"><div id="timeBar" class="bar-fill"></div></div>
+      </div>
+
+      <div class="panel">
+        <div class="cell">
+          <h4>Deutsch</h4>
+          <div id="cellDE" class="cell-box big"></div>
+        </div>
+        <div class="cell">
+          <h4>Übersetzung</h4>
+          <div id="cellTR" class="cell-box big"></div>
+        </div>
+      </div>
+
+      <div id="options" class="options"></div>
+      <div id="feedback" class="feedback" aria-live="assertive"></div>
+    </section>
+  </main>
+
+  <dialog id="qrModal">
+    <h3>QR-Code</h3>
+    <p id="qrHint"></p>
+    <img id="qrImg" alt="QR-Code" />
+    <form method="dialog">
+      <button class="btn">Schließen</button>
+    </form>
+  </dialog>
+
+  <!-- Stage congratulation modal -->
+  <dialog id="stageDialog" class="congrats-modal">
+    <img src="logo.jpg" alt="BAK Logo" class="logo-large" />
+    <h3>Bildungsakademie Kiel</h3>
+    <span class="star-icon">★</span>
+    <p id="stageMessage"></p>
+    <form method="dialog">
+      <button class="btn">OK</button>
+    </form>
+  </dialog>
+
+  <footer class="foot">
+    <small>© Bildungsakademie Kiel • Audio: Web-Sprachausgabe (offlinefähig je nach Gerät/Browser) • Daten in <code>app.js</code> erweiterbar</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
